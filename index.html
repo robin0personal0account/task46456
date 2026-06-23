@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>task· Wall</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- RESET & BASE (flat, clean) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f2f4f8;
+      color: #0b1a2e;
+      min-height: 100vh;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* main card – flat, no glass */
+    .app-container {
+      max-width: 480px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 18px 16px 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s;
+    }
+
+    /* ----- HEADER (flat with icon) ----- */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      gap: 6px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-left i {
+      font-size: 1.8rem;
+      color: #0b1a2e;
+      background: #f0f2f5;
+      padding: 10px;
+      border-radius: 18px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0b1a2e;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .header .subtitle {
+      font-size: 0.7rem;
+      color: #6b7a8f;
+      font-weight: 400;
+      display: block;
+      margin-top: -2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* ----- BUTTONS (flat, touch-friendly) ----- */
+    .btn {
+      background: #f0f2f5;
+      border: none;
+      color: #1e2a3a;
+      padding: 8px 16px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.94); background: #e4e7ec; }
+
+    .btn-primary {
+      background: #0b1a2e;
+      color: white;
+      box-shadow: 0 4px 10px rgba(11, 26, 46, 0.10);
+    }
+    .btn-primary:active { background: #1e3349; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #dee2e8;
+    }
+
+    .btn-success {
+      background: #e3f5ec;
+      color: #0f5c3e;
+    }
+    .btn-danger {
+      background: #fee9e7;
+      color: #b91c1c;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #4a5a72;
+    }
+
+    .btn-icon {
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    /* ----- TOAST (flat, centered) ----- */
+    #toast-container {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .toast {
+      padding: 12px 20px;
+      border-radius: 60px;
+      background: #0b1a2e;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      pointer-events: auto;
+      animation: slideDown 0.25s ease-out;
+      text-align: center;
+      border: none;
+    }
+    .toast.success { background: #0f5c3e; }
+    .toast.error { background: #a11f1f; }
+    .toast.info { background: #1a3857; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- TABS (pill, flat, scrollable) ----- */
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: #f0f2f5;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 60px;
+      color: #4a5a72;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn i { font-size: 0.9rem; }
+    .tab-btn:active { transform: scale(0.94); }
+    .tab-btn.active {
+      background: #0b1a2e;
+      color: white;
+    }
+
+    /* ----- TAB CONTENT ----- */
+    .tab-content { display: none; animation: fadeUp 0.25s ease-out; }
+    .tab-content.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- SECTION HEADER ----- */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b1a2e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-header h2 i { color: #4a5a72; font-size: 1rem; }
+
+    /* ----- STATS (flat cards) ----- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #f8f9fc;
+      border-radius: 24px;
+      padding: 14px 4px;
+      text-align: center;
+      border: 1px solid #edf0f5;
+      transition: 0.1s;
+    }
+    .stat-card .number {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #0b1a2e;
+    }
+    .stat-card .label {
+      font-size: 0.6rem;
+      color: #6b7a8f;
+      margin-top: 2px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* ----- FILTER BAR ----- */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .filter-bar input,
+    .filter-bar select {
+      padding: 8px 16px;
+      background: #f0f2f5;
+      border: 1px solid #e2e6ed;
+      border-radius: 60px;
+      color: #0b1a2e;
+      font-size: 0.8rem;
+      flex: 1;
+      min-width: 100px;
+      outline: none;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    .filter-bar input:focus,
+    .filter-bar select:focus {
+      border-color: #0b1a2e;
+      background: white;
+    }
+
+    /* ----- GRID (cards) ----- */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: #fafbff;
+      border-radius: 24px;
+      padding: 16px 18px;
+      border: 1px solid #edf0f5;
+      transition: 0.1s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+    }
+    .card:active { transform: scale(0.99); background: #f1f3f8; }
+
+    .card .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0b1a2e;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card .card-meta {
+      font-size: 0.7rem;
+      color: #6b7a8f;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .card .card-desc {
+      font-size: 0.85rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .card .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .card .card-actions .btn {
+      padding: 4px 14px;
+      font-size: 0.75rem;
+    }
+
+    /* badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 14px;
+      border-radius: 40px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+    .badge-high { background: #fee9e7; color: #a11f1f; }
+    .badge-medium { background: #fef3d7; color: #8a5d00; }
+    .badge-low { background: #e3f5ec; color: #0f5c3e; }
+    .badge-completed { background: #ddf3e8; color: #0f5c3e; }
+    .badge-pending { background: #fef3d7; color: #8a5d00; }
+
+    /* memory image */
+    .memory-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      background: #e2e6ed;
+    }
+
+    /* ----- MODAL (flat, clean) ----- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(11, 26, 46, 0.5);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 24px 20px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.08);
+      animation: fadeUp 0.25s ease-out;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0b1a2e;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal label {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #4a5a72;
+    }
+    .modal input,
+    .modal select,
+    .modal textarea {
+      width: 100%;
+      padding: 10px 16px;
+      margin-top: 4px;
+      background: #f0f2f5;
+      border: 1px solid #e2e6ed;
+      border-radius: 20px;
+      color: #0b1a2e;
+      font-size: 0.9rem;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    .modal input:focus,
+    .modal select:focus,
+    .modal textarea:focus {
+      outline: none;
+      border-color: #0b1a2e;
+      background: white;
+    }
+    .modal textarea { min-height: 70px; resize: vertical; }
+    .modal .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: flex-end;
+    }
+    .modal .form-actions .btn { padding: 10px 22px; font-size: 0.9rem; }
+
+    /* ----- ACTIVITY FEED ----- */
+    .activity-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #edf0f5;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .activity-item .time {
+      font-size: 0.65rem;
+      color: #8e9db1;
+    }
+
+    /* heart button */
+    .heart-btn {
+      background: transparent;
+      border: none;
+      color: #c72a2a;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+    .heart-btn:active { transform: scale(1.2); }
+
+    /* ----- RESPONSIVE (phone first) ----- */
+    @media (min-width: 480px) {
+      .app-container { padding: 24px 22px; }
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .header h1 { font-size: 1.3rem; }
+      .tab-btn { padding: 6px 14px; font-size: 0.7rem; }
+      .modal { padding: 18px 14px; }
+    }
+
+    /* small extra */
+    .welcome-text {
+      color: #6b7a8f;
+      font-size: 0.9rem;
+      padding: 6px 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .welcome-text i { color: #c72a2a; }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0d6df; border-radius: 20px; }
+  </style>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <div class="app-container" id="app">
+    <!-- HEADER with real icons -->
+    <div class="header">
+      <div class="header-left">
+        <i class="fas fa-heart" style="color:#c72a2a;"></i>
+        <div>
+          <h1>dobi &amp; Mahi</h1>
+          <span class="subtitle"><i class="far fa-calendar-alt" style="margin-right:4px;"></i>shared wall</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-icon" onclick="refreshAll()"><i class="fas fa-sync-alt"></i></button>
+      </div>
+    </div>
+
+    <!-- TABS with icons -->
+    <div class="tabs" id="tabNav">
+      <button class="tab-btn active" data-tab="dashboard"><i class="fas fa-chart-pie"></i></button>
+      <button class="tab-btn" data-tab="tasks"><i class="fas fa-tasks"></i></button>
+      <button class="tab-btn" data-tab="goals"><i class="fas fa-bullseye"></i></button>
+      <button class="tab-btn" data-tab="memories"><i class="fas fa-images"></i></button>
+      <button class="tab-btn" data-tab="appreciation"><i class="fas fa-heart"></i></button>
+      <button class="tab-btn" data-tab="activity"><i class="fas fa-rss"></i></button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="tab-content active" id="tab-dashboard">
+      <div class="stats-grid" id="dashboardStats">
+        <div class="stat-card"><div class="number" id="statTotal">0</div><div class="label"><i class="far fa-list-alt"></i> Tasks</div></div>
+        <div class="stat-card"><div class="number" id="statCompleted">0</div><div class="label"><i class="fas fa-check-circle"></i> Done</div></div>
+        <div class="stat-card"><div class="number" id="statPending">0</div><div class="label"><i class="fas fa-clock"></i> Pending</div></div>
+        <div class="stat-card"><div class="number" id="statPercent">0%</div><div class="label"><i class="fas fa-percent"></i> Progress</div></div>
+      </div>
+      <div class="welcome-text"><i class="fas fa-heart" style="color:#c72a2a;"></i> stay connected · celebrate every moment</div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="tab-content" id="tab-tasks">
+      <div class="section-header">
+        <h2><i class="fas fa-tasks"></i> Tasks</h2>
+        <button class="btn btn-primary" onclick="openTaskForm()"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="taskSearch" placeholder="Search..." oninput="renderTasks()" />
+        <select id="taskFilter" onchange="renderTasks()">
+          <option value="all">All</option>
+          <option value="assignedTo:Chris">Chris</option>
+          <option value="assignedTo:Mahi">Mahi</option>
+          <option value="completed:true">Done</option>
+          <option value="completed:false">Pending</option>
+        </select>
+        <select id="taskSort" onchange="renderTasks()">
+          <option value="dueDate">Due</option>
+          <option value="priority">Priority</option>
+          <option value="createdAt">Created</option>
+        </select>
+      </div>
+      <div class="grid" id="taskGrid"></div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="tab-content" id="tab-goals">
+      <div class="section-header">
+        <h2><i class="fas fa-bullseye"></i> Goals</h2>
+        <button class="btn btn-primary" onclick="openGoalForm()"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="grid" id="goalGrid"></div>
+    </div>
+
+    <!-- MEMORIES -->
+    <div class="tab-content" id="tab-memories">
+      <div class="section-header">
+        <h2><i class="fas fa-images"></i> Memories</h2>
+        <button class="btn btn-primary" onclick="openMemoryForm()"><i class="fas fa-plus"></i> Add</button>
+      </div>
+      <div class="grid" id="memoryGrid"></div>
+    </div>
+
+    <!-- APPRECIATION -->
+    <div class="tab-content" id="tab-appreciation">
+      <div class="section-header">
+        <h2><i class="fas fa-heart" style="color:#c72a2a;"></i> Appreciation</h2>
+        <button class="btn btn-primary" onclick="openAppreciationForm()"><i class="fas fa-plus"></i> Thanks</button>
+      </div>
+      <div class="grid" id="appreciationGrid"></div>
+    </div>
+
+    <!-- ACTIVITY -->
+    <div class="tab-content" id="tab-activity">
+      <div class="section-header">
+        <h2><i class="fas fa-rss"></i> Activity</h2>
+      </div>
+      <div id="activityFeed" style="max-height:400px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent">
+      <h3 id="modalTitle"><i class="fas fa-pen"></i> Form</h3>
+      <div id="modalBody"></div>
+      <div class="form-actions">
+        <button class="btn btn-outline" onclick="closeModal()"><i class="fas fa-times"></i> Cancel</button>
+        <button class="btn btn-primary" id="modalSubmitBtn"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    //  STATE
+    // ============================================================
+    let tasks = [];
+    let goals = [];
+    let memories = [];
+    let appreciation = [];
+    let activities = [];
+
+    let currentModalMode = 'create';
+    let currentEditId = null;
+
+    // ============================================================
+    //  TOAST
+    // ============================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-16px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ============================================================
+    //  API HELPERS
+    // ============================================================
+    async function apiFetch(url, options = {}) {
+      try {
+        const res = await fetch(url, {
+          ...options,
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error || 'Request failed');
+        }
+        return await res.json();
+      } catch (e) {
+        showToast(e.message || 'Network error', 'error');
+        throw e;
+      }
+    }
+
+    // ============================================================
+    //  LOAD DATA
+    // ============================================================
+    async function loadAll() {
+      try {
+        const [t, g, m, a, act] = await Promise.all([
+          apiFetch('/api/tasks'),
+          apiFetch('/api/goals'),
+          apiFetch('/api/memories'),
+          apiFetch('/api/appreciation'),
+          apiFetch('/api/activity')
+        ]);
+        tasks = t;
+        goals = g;
+        memories = m;
+        appreciation = a;
+        activities = act;
+        renderAll();
+      } catch (e) { console.error(e); }
+    }
+
+    function refreshAll() { loadAll(); showToast('<i class="fas fa-check-circle"></i> Refreshed', 'info'); }
+
+    function renderAll() {
+      renderDashboard();
+      renderTasks();
+      renderGoals();
+      renderMemories();
+      renderAppreciation();
+      renderActivity();
+    }
+
+    // ============================================================
+    //  DASHBOARD
+    // ============================================================
+    function renderDashboard() {
+      const total = tasks.length;
+      const completed = tasks.filter(t => t.completed).length;
+      const pending = total - completed;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statCompleted').textContent = completed;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statPercent').textContent = percent + '%';
+    }
+
+    // ============================================================
+    //  TASKS
+    // ============================================================
+    function renderTasks() {
+      const search = document.getElementById('taskSearch').value.toLowerCase();
+      const filterVal = document.getElementById('taskFilter').value;
+      const sortVal = document.getElementById('taskSort').value;
+
+      let filtered = tasks.filter(t => {
+        if (search && !t.title.toLowerCase().includes(search) && !(t.description || '').toLowerCase().includes(search)) return false;
+        if (filterVal === 'assignedTo:Chris' && t.assignedTo !== 'Chris') return false;
+        if (filterVal === 'assignedTo:Mahi' && t.assignedTo !== 'Mahi') return false;
+        if (filterVal === 'completed:true' && !t.completed) return false;
+        if (filterVal === 'completed:false' && t.completed) return false;
+        return true;
+      });
+
+      const priorityOrder = { High: 0, Medium: 1, Low: 2 };
+      if (sortVal === 'priority') filtered.sort((a,b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+      else if (sortVal === 'dueDate') filtered.sort((a,b) => (a.dueDate||'').localeCompare(b.dueDate||''));
+      else filtered.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      const grid = document.getElementById('taskGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:#8e9db1;text-align:center;padding:24px 0;font-size:0.9rem;"><i class="far fa-smile"></i> no tasks</p>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(t => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:6px;">
+            <div class="card-title"><i class="${t.completed ? 'fas fa-check-circle' : 'far fa-circle'}" style="color:${t.completed ? '#0f5c3e' : '#8e9db1'};font-size:0.8rem;"></i> ${escHtml(t.title)}</div>
+            <span class="badge ${t.completed ? 'badge-completed' : 'badge-pending'}">${t.completed ? 'done' : 'open'}</span>
+          </div>
+          <div class="card-meta">
+            <span><i class="fas fa-user"></i> ${escHtml(t.assignedTo)}</span>
+            <span class="badge badge-${t.priority.toLowerCase()}">${t.priority}</span>
+            ${t.dueDate ? `<span><i class="far fa-calendar-alt"></i> ${new Date(t.dueDate).toLocaleDateString()}</span>` : ''}
+          </div>
+          ${t.description ? `<div class="card-desc">${escHtml(t.description)}</div>` : ''}
+          <div class="card-actions">
+            <button class="btn btn-success btn-icon" onclick="toggleTask('${t.id}')" title="Toggle"><i class="${t.completed ? 'fas fa-undo' : 'fas fa-check'}"></i></button>
+            <button class="btn btn-outline btn-icon" onclick="editTask('${t.id}')"><i class="fas fa-pen"></i></button>
+            <button class="btn btn-danger btn-icon" onclick="deleteTask('${t.id}')"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleTask(id) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      task.completed = !task.completed;
+      apiFetch(`/api/tasks/${id}`, { method: 'PUT', body: JSON.stringify(task) })
+        .then(() => { loadAll(); showToast(task.completed ? '✅ Done!' : '↩️ Reopened', 'success'); })
+        .catch(() => {});
+    }
+
+    function deleteTask(id) {
+      if (!confirm('Delete this task?')) return;
+      apiFetch(`/api/tasks/${id}`, { method: 'DELETE' })
+        .then(() => { loadAll(); showToast('🗑️ Deleted', 'info'); })
+        .catch(() => {});
+    }
+
+    function openTaskForm(data = null) {
+      currentModalMode = data ? 'edit' : 'create';
+      currentEditId = data ? data.id : null;
+      document.getElementById('modalTitle').innerHTML = data ? '<i class="fas fa-pen"></i> Edit Task' : '<i class="fas fa-plus-circle"></i> New Task';
+      document.getElementById('modalBody').innerHTML = `
+        <label>Title *</label>
+        <input id="f_title" value="${data ? escHtml(data.title) : ''}" placeholder="Task title" />
+        <label>Description</label>
+        <textarea id="f_description" placeholder="Details...">${data ? escHtml(data.description) : ''}</textarea>
+        <label>Assigned To *</label>
+        <select id="f_assignedTo"><option value="Chris" ${data?.assignedTo === 'Chris' ? 'selected' : ''}>Chris</option><option value="Mahi" ${data?.assignedTo === 'Mahi' ? 'selected' : ''}>Mahi</option></select>
+        <label>Priority *</label>
+        <select id="f_priority"><option value="High" ${data?.priority === 'High' ? 'selected' : ''}>High</option><option value="Medium" ${data?.priority === 'Medium' ? 'selected' : ''}>Medium</option><option value="Low" ${data?.priority === 'Low' ? 'selected' : ''}>Low</option></select>
+        <label>Due Date</label>
+        <input type="date" id="f_dueDate" value="${data?.dueDate ? data.dueDate.split('T')[0] : ''}" />
+      `;
+      document.getElementById('modalSubmitBtn').onclick = submitTaskForm;
+      openModal();
+    }
+
+    function editTask(id) {
+      const task = tasks.find(t => t.id === id);
+      if (task) openTaskForm(task);
+    }
+
+    function submitTaskForm() {
+      const title = document.getElementById('f_title').value.trim();
+      const description = document.getElementById('f_description').value.trim();
+      const assignedTo = document.getElementById('f_assignedTo').value;
+      const priority = document.getElementById('f_priority').value;
+      const dueDate = document.getElementById('f_dueDate').value;
+      if (!title) { showToast('Title required', 'error'); return; }
+      const payload = { title, description, assignedTo, priority, dueDate };
+      const url = currentModalMode === 'edit' ? `/api/tasks/${currentEditId}` : '/api/tasks';
+      const method = currentModalMode === 'edit' ? 'PUT' : 'POST';
+      apiFetch(url, { method, body: JSON.stringify(payload) })
+        .then(() => { closeModal(); loadAll(); showToast(currentModalMode === 'edit' ? '✅ Updated' : '✅ Created', 'success'); })
+        .catch(() => {});
+    }
+
+    // ============================================================
+    //  GOALS
+    // ============================================================
+    function renderGoals() {
+      const grid = document.getElementById('goalGrid');
+      if (!goals.length) {
+        grid.innerHTML = `<p style="color:#8e9db1;text-align:center;padding:24px 0;"><i class="far fa-frown"></i> no goals</p>`;
+        return;
+      }
+      grid.innerHTML = goals.map(g => `
+        <div class="card">
+          <div class="card-title"><i class="fas fa-bullseye" style="color:#0b1a2e;"></i> ${escHtml(g.title)}</div>
+          <div style="margin:10px 0;">
+            <div style="background:#e4e8ef;border-radius:40px;height:6px;overflow:hidden;">
+              <div style="width:${g.progress}%;background:#0b1a2e;height:100%;border-radius:40px;"></div>
+            </div>
+            <div style="text-align:right;font-size:0.7rem;color:#6b7a8f;margin-top:3px;">${g.progress}%</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-outline btn-icon" onclick="editGoal('${g.id}')"><i class="fas fa-pen"></i></button>
+            <button class="btn btn-danger btn-icon" onclick="deleteGoal('${g.id}')"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openGoalForm(data = null) {
+      currentModalMode = data ? 'edit' : 'create';
+      currentEditId = data ? data.id : null;
+      document.getElementById('modalTitle').innerHTML = data ? '<i class="fas fa-pen"></i> Edit Goal' : '<i class="fas fa-plus-circle"></i> New Goal';
+      document.getElementById('modalBody').innerHTML = `
+        <label>Title *</label>
+        <input id="f_title" value="${data ? escHtml(data.title) : ''}" placeholder="Goal title" />
+        <label>Progress (0-100)</label>
+        <input type="number" id="f_progress" value="${data ? data.progress : 0}" min="0" max="100" />
+      `;
+      document.getElementById('modalSubmitBtn').onclick = submitGoalForm;
+      openModal();
+    }
+
+    function editGoal(id) {
+      const goal = goals.find(g => g.id === id);
+      if (goal) openGoalForm(goal);
+    }
+
+    function deleteGoal(id) {
+      if (!confirm('Delete this goal?')) return;
+      apiFetch(`/api/goals/${id}`, { method: 'DELETE' })
+        .then(() => { loadAll(); showToast('🗑️ Deleted', 'info'); })
+        .catch(() => {});
+    }
+
+    function submitGoalForm() {
+      const title = document.getElementById('f_title').value.trim();
+      const progress = parseInt(document.getElementById('f_progress').value) || 0;
+      if (!title) { showToast('Title required', 'error'); return; }
+      const payload = { title, progress };
+      const url = currentModalMode === 'edit' ? `/api/goals/${currentEditId}` : '/api/goals';
+      const method = currentModalMode === 'edit' ? 'PUT' : 'POST';
+      apiFetch(url, { method, body: JSON.stringify(payload) })
+        .then(() => { closeModal(); loadAll(); showToast(currentModalMode === 'edit' ? '✅ Updated' : '✅ Created', 'success'); })
+        .catch(() => {});
+    }
+
+    // ============================================================
+    //  MEMORIES
+    // ============================================================
+    function renderMemories() {
+      const grid = document.getElementById('memoryGrid');
+      if (!memories.length) {
+        grid.innerHTML = `<p style="color:#8e9db1;text-align:center;padding:24px 0;"><i class="far fa-image"></i> no memories</p>`;
+        return;
+      }
+      grid.innerHTML = memories.map(m => `
+        <div class="card">
+          ${m.image ? `<img src="${m.image}" class="memory-img" alt="Memory" />` : ''}
+          <div class="card-title"><i class="fas fa-camera"></i> ${escHtml(m.title)}</div>
+          ${m.description ? `<div class="card-desc">${escHtml(m.description)}</div>` : ''}
+          <div class="card-meta"><i class="far fa-calendar-alt"></i> ${new Date(m.createdAt).toLocaleDateString()}</div>
+          <div class="card-actions">
+            <button class="btn btn-danger btn-icon" onclick="deleteMemory('${m.id}')"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openMemoryForm(data = null) {
+      currentModalMode = data ? 'edit' : 'create';
+      currentEditId = data ? data.id : null;
+      document.getElementById('modalTitle').innerHTML = data ? '<i class="fas fa-pen"></i> Edit Memory' : '<i class="fas fa-plus-circle"></i> New Memory';
+      document.getElementById('modalBody').innerHTML = `
+        <label>Title *</label>
+        <input id="f_title" value="${data ? escHtml(data.title) : ''}" placeholder="Memory title" />
+        <label>Description</label>
+        <textarea id="f_description" placeholder="Story...">${data ? escHtml(data.description) : ''}</textarea>
+        <label>Image (JPEG, PNG, GIF)</label>
+        <input type="file" id="f_image" accept="image/*" />
+        ${data && data.image ? `<p style="font-size:0.75rem;color:#6b7a8f;margin-top:4px;"><i class="fas fa-image"></i> current: ${data.image}</p>` : ''}
+      `;
+      document.getElementById('modalSubmitBtn').onclick = submitMemoryForm;
+      openModal();
+    }
+
+    function deleteMemory(id) {
+      if (!confirm('Delete this memory?')) return;
+      apiFetch(`/api/memories/${id}`, { method: 'DELETE' })
+        .then(() => { loadAll(); showToast('🗑️ Deleted', 'info'); })
+        .catch(() => {});
+    }
+
+    function submitMemoryForm() {
+      const title = document.getElementById('f_title').value.trim();
+      const description = document.getElementById('f_description').value.trim();
+      const fileInput = document.getElementById('f_image');
+      if (!title) { showToast('Title required', 'error'); return; }
+      const formData = new FormData();
+      formData.append('title', title);
+      formData.append('description', description);
+      if (fileInput.files.length > 0) formData.append('image', fileInput.files[0]);
+
+      fetch('/api/memories', { method: 'POST', body: formData })
+        .then(res => res.json())
+        .then(() => { closeModal(); loadAll(); showToast('📸 Memory added!', 'success'); })
+        .catch(() => showToast('Upload failed', 'error'));
+    }
+
+    // ============================================================
+    //  APPRECIATION
+    // ============================================================
+    function renderAppreciation() {
+      const grid = document.getElementById('appreciationGrid');
+      if (!appreciation.length) {
+        grid.innerHTML = `<p style="color:#8e9db1;text-align:center;padding:24px 0;"><i class="far fa-heart"></i> no notes</p>`;
+        return;
+      }
+      grid.innerHTML = appreciation.map(a => `
+        <div class="card">
+          <div class="card-title"><i class="fas fa-quote-left" style="color:#c72a2a;font-size:0.8rem;"></i> ${escHtml(a.note)}</div>
+          <div class="card-meta"><i class="fas fa-user"></i> ${escHtml(a.from)} · <i class="far fa-calendar-alt"></i> ${new Date(a.createdAt).toLocaleDateString()}</div>
+          <div class="card-actions">
+            <button class="heart-btn" onclick="addHeart('${a.id}')"><i class="fas fa-heart" style="color:#c72a2a;"></i> ${a.hearts}</button>
+            <button class="btn btn-danger btn-icon" onclick="deleteAppreciation('${a.id}')"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAppreciationForm() {
+      currentModalMode = 'create';
+      document.getElementById('modalTitle').innerHTML = '<i class="fas fa-heart" style="color:#c72a2a;"></i> Send Thanks';
+      document.getElementById('modalBody').innerHTML = `
+        <label>Your Name</label>
+        <input id="f_from" placeholder="Your name" value="Anonymous" />
+        <label>Message *</label>
+        <textarea id="f_note" placeholder="Say something nice..."></textarea>
+      `;
+      document.getElementById('modalSubmitBtn').onclick = submitAppreciationForm;
+      openModal();
+    }
+
+    function deleteAppreciation(id) {
+      if (!confirm('Delete this note?')) return;
+      apiFetch(`/api/appreciation/${id}`, { method: 'DELETE' })
+        .then(() => { loadAll(); showToast('🗑️ Deleted', 'info'); })
+        .catch(() => {});
+    }
+
+    function addHeart(id) {
+      apiFetch(`/api/appreciation/${id}/heart`, { method: 'POST' })
+        .then(() => { loadAll(); showToast('❤️ +1 heart', 'success'); })
+        .catch(() => {});
+    }
+
+    function submitAppreciationForm() {
+      const from = document.getElementById('f_from').value.trim() || 'Anonymous';
+      const note = document.getElementById('f_note').value.trim();
+      if (!note) { showToast('Message required', 'error'); return; }
+      apiFetch('/api/appreciation', { method: 'POST', body: JSON.stringify({ from, note }) })
+        .then(() => { closeModal(); loadAll(); showToast('❤️ Thank you sent!', 'success'); })
+        .catch(() => {});
+    }
+
+    // ============================================================
+    //  ACTIVITY
+    // ============================================================
+    function renderActivity() {
+      const feed = document.getElementById('activityFeed');
+      if (!activities.length) {
+        feed.innerHTML = `<p style="color:#8e9db1;text-align:center;padding:16px 0;"><i class="far fa-clock"></i> no activity</p>`;
+        return;
+      }
+      feed.innerHTML = activities.map(a => `
+        <div class="activity-item">
+          <span><i class="fas fa-circle" style="color:#0b1a2e;font-size:0.4rem;vertical-align:middle;margin-right:6px;"></i> ${escHtml(a.action)}</span>
+          <span class="time"><i class="far fa-clock"></i> ${new Date(a.timestamp).toLocaleString()}</span>
+        </div>
+      `).join('');
+    }
+
+    // ============================================================
+    //  MODAL HELPERS
+    // ============================================================
+    function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    // ============================================================
+    //  TABS
+    // ============================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ============================================================
+    //  UTILITY
+    // ============================================================
+    function escHtml(str) {
+      if (!str) return '';
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ============================================================
+    //  AUTO REFRESH (every 8s)
+    // ============================================================
+    setInterval(() => loadAll(), 8000);
+
+    // ============================================================
+    //  INIT
+    // ============================================================
+    loadAll();
+
+    // expose to inline onclick
+    window.refreshAll = refreshAll;
+    window.openTaskForm = openTaskForm;
+    window.editTask = editTask;
+    window.deleteTask = deleteTask;
+    window.toggleTask = toggleTask;
+    window.openGoalForm = openGoalForm;
+    window.editGoal = editGoal;
+    window.deleteGoal = deleteGoal;
+    window.openMemoryForm = openMemoryForm;
+    window.deleteMemory = deleteMemory;
+    window.openAppreciationForm = openAppreciationForm;
+    window.deleteAppreciation = deleteAppreciation;
+    window.addHeart = addHeart;
+    window.closeModal = closeModal;
+    window.renderTasks = renderTasks;
+  </script>
+</body>
+</html>
